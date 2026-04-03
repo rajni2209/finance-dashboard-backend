@@ -50,7 +50,7 @@ http://localhost:8080/swagger-ui/index.html
 ```
 ---
 
-## 🚀 Feature Highlights
+## Feature Highlights
 
 - User & Role Management
 - Financial Records CRUD
