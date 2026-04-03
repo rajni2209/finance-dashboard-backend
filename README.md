@@ -50,6 +50,16 @@ http://localhost:8080/swagger-ui/index.html
 ```
 ---
 
+## 🚀 Feature Highlights
+
+- User & Role Management
+- Financial Records CRUD
+- Advanced Filtering (date, category, type)
+- Dashboard Analytics (totals, trends)
+- Role-Based Access Control (RBAC)
+- Input Validation & Global Error Handling
+- Persistent Storage with MySQL
+
 ## Tech Stack
 
 - **Java** 17+
