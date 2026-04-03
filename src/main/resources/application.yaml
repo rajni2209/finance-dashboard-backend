@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: zorvyn
+  datasource:
+    url: jdbc:mysql://localhost:3306/financial_management_zorvyn?useSSL=false&serverTimezone=UTC
+    username: root
+    password: rajni
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+
+server:
+  port: 8080
+
+jwt:
+  secret: mysecretkeymysecretkeymysecretkey
+  expiration: 3600000

@@ -1,0 +1,92 @@
+package com.zorvyn.assignment.service;
+
+import com.zorvyn.assignment.dto.RecordRequestDTO;
+import com.zorvyn.assignment.dto.RecordResponseDTO;
+import com.zorvyn.assignment.entity.FinancialRecord;
+import com.zorvyn.assignment.entity.User;
+import com.zorvyn.assignment.exception.ResourceNotFoundException;
+import com.zorvyn.assignment.repository.FinancialRecordRepository;
+import com.zorvyn.assignment.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class RecordCreationImpl implements RecordCreationService{
+
+    private final FinancialRecordRepository recordRepository;
+    private final UserRepository userRepository;
+
+
+    @Override
+    public RecordResponseDTO save(RecordRequestDTO recordRequestDTO) {
+
+        User user = userRepository.findById(recordRequestDTO.getUserId())
+                .orElseThrow(() -> new ResourceNotFoundException("user not found"));
+
+        FinancialRecord financialRecord = FinancialRecord.builder()
+                .amount(recordRequestDTO.getAmount())
+                .type(recordRequestDTO.getType())
+                .category(recordRequestDTO.getCategory())
+                .date(recordRequestDTO.getDate())
+                .description(recordRequestDTO.getDescription())
+                .user(user)
+                .build();
+        FinancialRecord save = recordRepository.save(financialRecord);
+        return mapper(save);
+
+    }
+
+    @Override
+    public RecordResponseDTO getById(Long id) {
+        FinancialRecord financialRecord = recordRepository.findById(id)
+                .orElseThrow(()-> new ResourceNotFoundException("record not found"));
+        return mapper(financialRecord);
+    }
+
+    @Override
+    public Page<RecordResponseDTO> getAll(Pageable pageable) {
+        return recordRepository.findAll(pageable)
+                .map(this::mapper);
+    }
+
+    @Override
+    public RecordResponseDTO update(Long id, RecordRequestDTO recordRequestDTO) {
+
+        FinancialRecord financialRecord = recordRepository.findById(id)
+                .orElseThrow(()-> new ResourceNotFoundException("record not found"));
+
+        User user = userRepository.findById(recordRequestDTO.getUserId())
+                .orElseThrow(() -> new ResourceNotFoundException("user not found"));
+
+        financialRecord.setAmount(recordRequestDTO.getAmount());
+        financialRecord.setType(recordRequestDTO.getType());
+        financialRecord.setCategory(recordRequestDTO.getCategory());
+        financialRecord.setDate(recordRequestDTO.getDate());
+        financialRecord.setDescription(recordRequestDTO.getDescription());
+        financialRecord.setUser(user);
+
+        FinancialRecord updated = recordRepository.save(financialRecord);
+        return mapper(updated);
+    }
+
+    @Override
+    public void delete(Long id) {
+        FinancialRecord financialRecord = recordRepository.findById(id)
+                .orElseThrow(()-> new ResourceNotFoundException("record not found"));
+
+        recordRepository.delete(financialRecord);
+    }
+
+    private RecordResponseDTO mapper(FinancialRecord record){
+        return RecordResponseDTO.builder()
+                .amount(record.getAmount())
+                .type(record.getType())
+                .category(record.getCategory())
+                .date(record.getDate())
+                .description(record.getDescription())
+                .build();
+    }
+}
