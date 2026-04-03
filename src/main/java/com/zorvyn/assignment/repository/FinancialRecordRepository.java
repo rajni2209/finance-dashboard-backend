@@ -41,6 +41,19 @@ public interface FinancialRecordRepository extends JpaRepository<FinancialRecord
     """)
     List<Object[]> getMonthlyIncomeExpense();
 
+    @Query("""
+    SELECT f FROM FinancialRecord f
+    WHERE (:type IS NULL OR f.type = :type)
+    AND (:category IS NULL OR f.category = :category)
+    AND (:startDate IS NULL OR f.date >= :startDate)
+    AND (:endDate IS NULL OR f.date <= :endDate)
+    """)
+    List<FinancialRecord> findWithFilters(
+            @Param("type") RecordType type,
+            @Param("category") String category,
+            @Param("startDate") LocalDate startDate,
+            @Param("endDate") LocalDate endDate
+    );
 
 
 }

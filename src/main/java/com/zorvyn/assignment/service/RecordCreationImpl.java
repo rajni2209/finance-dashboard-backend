@@ -4,6 +4,7 @@ import com.zorvyn.assignment.dto.RecordRequestDTO;
 import com.zorvyn.assignment.dto.RecordResponseDTO;
 import com.zorvyn.assignment.entity.FinancialRecord;
 import com.zorvyn.assignment.entity.User;
+import com.zorvyn.assignment.enums.RecordType;
 import com.zorvyn.assignment.exception.ResourceNotFoundException;
 import com.zorvyn.assignment.repository.FinancialRecordRepository;
 import com.zorvyn.assignment.repository.UserRepository;
@@ -11,6 +12,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -80,6 +84,24 @@ public class RecordCreationImpl implements RecordCreationService{
         recordRepository.delete(financialRecord);
     }
 
+    public List<RecordResponseDTO> getFilteredRecords(
+            RecordType type,
+            String category,
+            String startDate,
+            String endDate
+    ) {
+
+        LocalDate start = (startDate != null) ? LocalDate.parse(startDate) : null;
+        LocalDate end = (endDate != null) ? LocalDate.parse(endDate) : null;
+
+        List<FinancialRecord> records =
+                recordRepository.findWithFilters(type, category, start, end);
+
+        return records.stream()
+                .map(this::mapper)
+                .toList();
+    }
+
     private RecordResponseDTO mapper(FinancialRecord record){
         return RecordResponseDTO.builder()
                 .amount(record.getAmount())
@@ -89,4 +111,5 @@ public class RecordCreationImpl implements RecordCreationService{
                 .description(record.getDescription())
                 .build();
     }
+
 }

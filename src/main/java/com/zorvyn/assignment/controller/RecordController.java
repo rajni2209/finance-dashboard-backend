@@ -3,6 +3,8 @@ package com.zorvyn.assignment.controller;
 import com.zorvyn.assignment.dto.ApiResponse;
 import com.zorvyn.assignment.dto.RecordRequestDTO;
 import com.zorvyn.assignment.dto.RecordResponseDTO;
+import com.zorvyn.assignment.entity.FinancialRecord;
+import com.zorvyn.assignment.enums.RecordType;
 import com.zorvyn.assignment.service.RecordCreationService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -14,6 +16,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Tag(
         name = "Record Management" ,
@@ -107,6 +111,30 @@ public class RecordController {
                 .data(null)
                 .build();
         return ResponseEntity.status(HttpStatus.NO_CONTENT).body(response);
+    }
+
+    @Operation(
+            summary = "Get dashboard summary types",
+            description = "Returns aggregated financial insights including total income, expenses, and net balance.It can take record type , category , start and end date ,User with any role can access this endpoint"
+    )
+    @GetMapping("/filter")
+    @PreAuthorize("hasAnyRole('ADMIN' , 'ANALYST', 'VIEWER')")
+    public ResponseEntity<ApiResponse<List<RecordResponseDTO>>> getFilteredRecords(
+            @RequestParam(required = false) RecordType type,
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) String startDate,
+            @RequestParam(required = false) String endDate
+    ) {
+
+        List<RecordResponseDTO> records = service.getFilteredRecords(type, category, startDate, endDate);
+
+        ApiResponse<List<RecordResponseDTO>> response = ApiResponse.<List<RecordResponseDTO>>builder()
+                .status(HttpStatus.OK.value())
+                .message("Filtered records fetched successfully")
+                .data(records)
+                .build();
+
+        return ResponseEntity.ok(response);
     }
 
 }
