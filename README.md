@@ -44,7 +44,10 @@ This project demonstrates backend engineering practices including API design, la
 - Swagger / OpenAPI integration
 - DTO-level documentation with examples
 - Clear request and response formats
-
+- Swagger UI (Local):
+```
+http://localhost:8080/swagger-ui/index.html
+```
 ---
 
 ## Tech Stack
