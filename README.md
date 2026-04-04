@@ -45,9 +45,13 @@ This project demonstrates backend engineering practices including API design, la
 - DTO-level documentation with examples
 - Clear request and response formats
 - Swagger UI (Local):
+
+Interactive API documentation is available via Postman:
 ```
-http://localhost:8080/swagger-ui/index.html
+https://documenter.getpostman.com/view/46588598/2sBXionVdQ
 ```
+This includes all endpoints with request/response examples for easy testing.
+
 ---
 
 ## Feature Highlights
